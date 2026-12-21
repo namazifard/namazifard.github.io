@@ -150,3 +150,54 @@
 
   abstract  = {We present Axon, a strongly typed domain-specific language for defining large language model architectures independently of a particular machine learning framework. Axon specifications can be compiled into standalone implementations for PyTorch, PyTorch with Triton, JAX, MLX, and vLLM, enabling the same model architecture to be deployed across different training and inference environments. Extensive inference benchmarks across models ranging from 135M to 32B parameters show that generated implementations can match or substantially outperform reference Transformers implementations across several backends, while providing concise and auditable model specifications.}
 }
+
+@article{schneiderkamp2026mimir,
+  abbr      = {arXiv 2026},
+  title     = {Mimir: A Sub-2B Hierarchical Reasoning Model Trained on Permissible Data Punches Above Its Weight Class},
+  author    = {Schneider-Kamp, Peter and
+               Nielsen, Jacob and
+               Barmina, Gianluca and
+               Namazifard, Danial and
+               Brok Pirchert, Annemette and
+               Enevoldsen, Kenneth and
+               Galke Poech, Lukas},
+  journal   = {arXiv preprint arXiv:2608.13517},
+  month     = {August},
+  year      = {2026},
+
+  arxiv     = {2608.13517},
+
+  abstract  = {Training capable language models typically relies on web-scale pretraining followed by multi-stage post-training, creating substantial computational and data-governance barriers for settings in which training data must satisfy explicit permissibility constraints. We introduce Mimir, a 1.78B-parameter language model based on the Hierarchical Reasoning Model Text (HRM-Text) architecture, a recurrent-depth transformer whose layers are split into a low-level (L) and a high-level (H) stack that are applied repeatedly in an interleaved schedule. Mimir is trained from random initialization directly on a curated mixture of instruction, reasoning, tool-use, multilingual, and synthetic data: 161 datasets and 70.5B tokens per epoch for Mimir v1, extended to 103B tokens per epoch for its continued-training successor Mimir v1.5, with synthetic replacements for sources that do not satisfy permissibility criteria. Across 20 benchmarks in English, Danish (a low-resource language with ~6M speakers), and Math {\&} Code, Mimir v1.5 attains the highest average score of all sub-2B models in every domain, outperforming both HRM-Text 1B and the looped transformers Ouro 1.4B and Ouro 2.6B, and Mimir matches or exceeds the performance of models of up to 9B parameters, such as Qwen 3.5 9B and Gemma 4 E4B, on the English and Danish averages. Two independent memorisation audits indicate low memorisation risk despite multi-epoch training. Inference-time ablations show that the number of L-stack applications can be changed with graceful degradation, whereas changing the number of H-stack applications breaks the model. Our results provide evidence that hierarchical recurrent language models can learn effectively from post-training-oriented, permissible data mixtures without conventional web-scale pretraining.}
+}
+
+@inproceedings{sonderbek2027sparse,
+  abbr      = {EACL 2027},
+  title     = {Sparse Importance Is Not a Sparse Decomposition: A Routing-Consistency Check for Parameter Decomposition},
+  author    = {Sønderbek, Knud Rasmus and
+               Namazifard, Danial and
+               Galke Poech, Lukas},
+  booktitle = {Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics},
+  month     = {March},
+  year      = {2027},
+  publisher = {Association for Computational Linguistics},
+  note      = {To appear},
+
+  arxiv     = {2612.00458},
+
+  abstract  = {Parameter decomposition methods aim to express a trained network as a sum of subcomponents, each corresponding to a distinct mechanism. Stochastic Parameter Decomposition (SPD) learns a causal importance function over rank-one subcomponents, and the sparsity of that assignment is read as evidence that a mechanism has been isolated. This evidence is never checked against the parameters it describes. We introduce an importance--routing consistency check, which tests an importance assignment against the learned weights by measuring what each subcomponent reads, writes, and routes into downstream subcomponents; the routing term needs only the weights and exposes cross-layer structure that SPD defers to post-hoc clustering. Alongside toy models, we evaluate it on the Toy Model of Geometry, a setting whose target function is determined by no one-dimensional projection of its inputs, so rank-one subcomponents are insufficient by construction. Across three importance functions, a relational Softmax--entropy variant produces near one-hot assignments over subcomponents remaining distributed across features: sparse importance does not entail a sparse decomposition, and only the check reveals it.}
+}
+
+@article{namazifard2026cotwatch,
+  abbr      = {arXiv 2026},
+  title     = {{CoTWatch}: Activation Oracles as Chain-of-Thought Monitors},
+  author    = {Namazifard, Danial and
+               Schneider-Kamp, Peter and
+               Galke Poech, Lukas},
+  journal   = {arXiv preprint arXiv:2612.30946},
+  month     = {December},
+  year      = {2026},
+
+  arxiv     = {2612.30946},
+
+  abstract  = {Activation oracles (AOs) are models trained to answer natural-language questions about a model's activations. Here, we investigate to what extent activation oracles are suitable as chain-of-thought (CoT) monitors to flag potentially dangerous reasoning traces. Crucially, we study AOs' efficacy on CoT-related tasks, whether AOs are able to extract more information than surfaced in the reasoning trace, and to what extent trained monitors are robust against distribution shift. To facilitate our experiments, we introduce CoTWatch, a benchmark of seven mid-reasoning monitoring tasks labeled by the monitored model's own behavior, with a multilingual split in Chinese, German, Persian, and Swahili. Our results show that existing AOs encode more information than their supplied answers -- which we call the readout gap. To close this gap, we train MonitorAO as a multi-task CoT monitor. MonitorAO turns out to be the strongest and best-calibrated AO on CoTWatch, matches the average performance of task-specific linear probes, and outperforms a trained transcript monitor (TTM) that reads the surfaced reasoning trace at matched positions, though not one reading the full trace. On existing testbeds for AOs, MonitorAO scores similarly to or better than existing AOs. These results suggest that activation oracles are well-suited for CoT monitoring, which we deem particularly important as frontier models reason increasingly in latent space.}
+}
